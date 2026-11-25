@@ -1,0 +1,7 @@
+<h2>Mer information din todo: <%=@todos["name"]%></h2>
+<p><%= @todos["name"]%><p>
+        <ol>
+            <li>Desc - <%= @todos["description"]%></li>
+            <li>Gjord? - <%=@todos["completed"] == 1 ? "Ja" : "Nej"%></li>
+        </ol>
+</form>

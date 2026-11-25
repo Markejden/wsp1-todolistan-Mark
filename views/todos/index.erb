@@ -1,1 +1,23 @@
-<img src="/img/glhf.png">
+<h2>Din To-do lista</h2>
+<ul>
+<% @todos.each do |todo| %>
+<li>
+	<a href="/<%= todo["id"]%>">
+		<%= todo["name"] %>
+	</a>
+    <form class="delete" action="/<%=todo["id"]%>/delete" method="post">
+       		<input type="submit" value="Ta bort">
+   	</form>
+	<a class="edit" href="/<%=todo["id"]%>/edit">Ändra</a>
+    <br>
+    <a style="color:black;">
+        <br>
+        <%= todo["description"]%>
+	</a>
+	</li>
+    <br>
+<% end %>
+</ul>
+
+<%fk = @todos.reduce([]){|ack,todo|ack << todo["name"]}%>
+<p><%=fk%><p>

@@ -13,8 +13,24 @@ class App < Sinatra::Base
       return @db
     end
 
-    get '/' do        
+    get '/' do
+        @todos = db.execute("SELECT * FROM todos")
         erb(:'todos/index')
     end
+
+    get '/new' do 
+      erb :"todos/new"
+    end
+
+    post '/' do
+      name, desc, comp = params["name"], params["description"], params["completed"]
+      db.execute("INSERT INTO todos (name, description, completed) VALUES (?, ?, ?)",[name, desc, comp])
+      redirect("/")
+    end
+
+    get '/:id' do |id|
+        @todos = db.execute('SELECT * FROM todos WHERE id=?', id).first
+        erb(:"todos/show")
+    end    
 
 end

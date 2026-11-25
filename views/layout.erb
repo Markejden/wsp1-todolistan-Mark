@@ -3,10 +3,19 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Todolistan</title>
+    <title>To-Do listan</title>
     <link rel="stylesheet" type="text/css" href="/style.css">
 </head>
 <body>
-  <%= yield %>
+    <hr>
+    <nav>
+        <ul>
+            <li><a href="/">Din To-do lista</a></li>
+            <li><a href="/new">Ny To-do</a></li>
+        </ul>
+    </nav>
+    <hr>
+    <%= yield %>
+    <hr>
 </body>
 </html>
