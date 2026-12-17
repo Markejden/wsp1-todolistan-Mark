@@ -1,0 +1,13 @@
+<h2>Uppdatera todos</h2>
+<form action="/<%= @todo['id']%>/update" method="post">
+    <label>Todo 
+        <input type="text" name="name" value="<%= @todo['name']%>">
+    </label>
+    <label>Beskrivning 
+        <input type="text" name="desc" value="<%= @todo['description']%>">
+    </label>
+    <label>Klar? 
+        <input type="checkbox" name="comp" value="<%= @todo['completed']%>">
+    </label>
+    <input type="submit" value="Spara ändringar">
+</form>

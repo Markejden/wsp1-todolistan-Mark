@@ -31,6 +31,21 @@ class App < Sinatra::Base
     get '/:id' do |id|
         @todos = db.execute('SELECT * FROM todos WHERE id=?', id).first
         erb(:"todos/show")
-    end    
+    end
 
+    get '/:id/edit' do | id |
+      @todo = db.execute('SELECT * FROM todos WHERE id=? ORDER BY name ASC',id).first
+      erb :"todos/edit"
+    end
+
+    post "/:id/update" do | id |
+      name, desc, comp = params["name"], params["desc"], params["comp"]
+      db.execute("UPDATE todos SET name =?, description =?, completed =? WHERE id =?", [name, desc, comp, id])
+      redirect("/")
+    end
+
+    post '/:id/delete' do |id|
+      db.execute("DELETE FROM todos WHERE id =?", id)
+      redirect("/")
+    end
 end
